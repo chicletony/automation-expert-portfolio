@@ -1,0 +1,50 @@
+{
+  "order_created": {
+    "email": {
+      "subject": "Order Confirmation - #{order_id}",
+      "message": "Thank you for your order! We've received your order #{order_id} and will begin processing it immediately.\n\nOrder Details:\n• Order ID: {order_id}\n• Total: ${total}\n• Items: {item_count}\n\nYou'll receive updates as your order progresses."
+    },
+    "sms": {
+      "message": "Thanks for order #{order_id}! Total: ${total}. We'll send updates."
+    },
+    "whatsapp": {
+      "message": "🛒 Order Confirmed! Order #{order_id}\n\nTotal: ${total}\nItems: {item_count}\n\nWe'll keep you updated on your order status!"
+    }
+  },
+  "order_shipped": {
+    "email": {
+      "subject": "Your Order Has Shipped! 🚚",
+      "message": "Great news! Your order #{order_id} has been shipped and is on its way to you.\n\nShipping Details:\n• Tracking Number: {tracking_number}\n• Carrier: {carrier}\n• Estimated Delivery: {delivery_date}\n\nTrack your package: {tracking_url}\n\nThank you for shopping with us!"
+    },
+    "sms": {
+      "message": "Order #{order_id} shipped! Track: {tracking_number} Est. delivery: {delivery_date}"
+    },
+    "whatsapp": {
+      "message": "🚚 Order #{order_id} Shipped!\n\nTracking: {tracking_number}\nCarrier: {carrier}\nEst. Delivery: {delivery_date}\n\nTrack here: {tracking_url}"
+    }
+  },
+  "order_delivered": {
+    "email": {
+      "subject": "Order Delivered! 📦",
+      "message": "Your order #{order_id} has been delivered! We hope you enjoy your purchase.\n\nIf you have any questions or concerns, please don't hesitate to contact our customer support team.\n\nWe'd love to hear your feedback! Please take a moment to review your purchase: {review_url}"
+    },
+    "sms": {
+      "message": "Order #{order_id} delivered! Thanks for your purchase. Review: {review_url}"
+    },
+    "whatsapp": {
+      "message": "📦 Order #{order_id} Delivered!\n\nEnjoy your purchase! We'd love your feedback: {review_url}\n\nNeed help? We're here for you!"
+    }
+  },
+  "order_cancelled": {
+    "email": {
+      "subject": "Order Cancelled - #{order_id}",
+      "message": "Your order #{order_id} has been cancelled as requested. If you paid by credit card, a refund has been processed and should appear on your statement within 5-7 business days.\n\nIf you have any questions, please contact our customer support team."
+    },
+    "sms": {
+      "message": "Order #{order_id} cancelled. Refund processed within 5-7 days."
+    },
+    "whatsapp": {
+      "message": "❌ Order #{order_id} Cancelled\n\nYour order has been cancelled. Refund will be processed within 5-7 business days.\n\nNeed help? Contact us!"
+    }
+  }
+}

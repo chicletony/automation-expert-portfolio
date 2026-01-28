@@ -1,0 +1,42 @@
+[
+  {
+    "id": "TICKET-001",
+    "customer_name": "John Doe",
+    "customer_email": "john.doe@example.com",
+    "message": "I'm very frustrated with my order! It's been 2 weeks and still not delivered!",
+    "created_at": "2024-01-28T10:30:00Z",
+    "channel": "email"
+  },
+  {
+    "id": "TICKET-002",
+    "customer_name": "Jane Smith",
+    "customer_email": "jane.smith@example.com",
+    "message": "What is the price for your premium subscription?",
+    "created_at": "2024-01-28T11:15:00Z",
+    "channel": "chat"
+  },
+  {
+    "id": "TICKET-003",
+    "customer_name": "Bob Johnson",
+    "customer_email": "bob.johnson@example.com",
+    "message": "Thank you so much for the excellent customer service!",
+    "created_at": "2024-01-28T12:00:00Z",
+    "channel": "email"
+  },
+  {
+    "id": "TICKET-004",
+    "customer_name": "Alice Brown",
+    "customer_email": "alice.brown@example.com",
+    "message": "I want a refund immediately! This is the worst experience I've ever had.",
+    "created_at": "2024-01-28T13:45:00Z",
+    "channel": "social_media"
+  },
+  {
+    "id": "TICKET-005",
+    "customer_name": "Charlie Wilson",
+    "customer_email": "charlie.wilson@example.com",
+    "message": "Can you help me with setting up my account?",
+    "created_at": "2024-01-28T14:30:00Z",
+    "channel": "chat"
+  }
+]

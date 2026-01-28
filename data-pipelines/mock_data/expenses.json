@@ -1,0 +1,42 @@
+[
+  {
+    "expense_id": "EXP-001",
+    "date": "2024-01-28",
+    "category": "cogs",
+    "description": "Cost of goods sold",
+    "amount": 15000.00,
+    "type": "variable"
+  },
+  {
+    "expense_id": "EXP-002",
+    "date": "2024-01-28",
+    "category": "salaries",
+    "description": "Employee salaries",
+    "amount": 12000.00,
+    "type": "fixed"
+  },
+  {
+    "expense_id": "EXP-003",
+    "date": "2024-01-28",
+    "category": "marketing",
+    "description": "Marketing and advertising",
+    "amount": 5000.00,
+    "type": "variable"
+  },
+  {
+    "expense_id": "EXP-004",
+    "date": "2024-01-28",
+    "category": "software",
+    "description": "Software subscriptions",
+    "amount": 1500.00,
+    "type": "fixed"
+  },
+  {
+    "expense_id": "EXP-005",
+    "date": "2024-01-28",
+    "category": "office",
+    "description": "Office expenses",
+    "amount": 2000.00,
+    "type": "fixed"
+  }
+]

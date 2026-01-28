@@ -1,0 +1,146 @@
+{
+  "name": "Customer Support Automation with GPT-4",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "customer-support",
+        "responseMode": "onReceived"
+      },
+      "id": "webhook-trigger",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "operation": "analyzeSentiment",
+        "prompt": "={{ $json.message }}",
+        "apiKey": "YOUR_GPT4_API_KEY"
+      },
+      "id": "gpt4-analysis",
+      "name": "GPT-4 Sentiment Analysis",
+      "type": "@n8n/n8n-nodes-langchain.openai",
+      "typeVersion": 1,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "sentiment": {
+            "inputData": "={{ $json.sentiment }}",
+            "options": {
+              "value": ["negative", "urgent"]
+            }
+          }
+        }
+      },
+      "id": "priority-check",
+      "name": "Determine Priority",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 1,
+      "position": [650, 300]
+    },
+    {
+      "parameters": {
+        "operation": "generateReply",
+        "sentiment": "={{ $json.sentiment }}",
+        "message": "={{ $json.message }}",
+        "apiKey": "YOUR_GPT4_API_KEY"
+      },
+      "id": "auto-reply",
+      "name": "Generate Auto-Reply",
+      "type": "@n8n/n8n-nodes-langchain.openai",
+      "typeVersion": 1,
+      "position": [850, 300]
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "resource": "ticket",
+        "body": {
+          "message": "={{ $json.originalMessage }}",
+          "sentiment": "={{ $json.sentiment }}",
+          "priority": "={{ $json.priority }}",
+          "autoReply": "={{ $json.reply }}",
+          "customerEmail": "={{ $json.customerEmail }}"
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "crm-update",
+      "name": "Update CRM",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [1050, 300]
+    },
+    {
+      "parameters": {
+        "url": "YOUR_SLACK_WEBHOOK_URL",
+        "method": "POST",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "text",
+              "value": "=New Ticket: {{ $json.priority }} priority | Customer: {{ $json.customerEmail }}"
+            }
+          }
+        ]
+      },
+      "id": "slack-notification",
+      "name": "Slack Notification",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [1250, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"success\": true, \"ticketId\": \"{{ $json.ticketId }}\", \"priority\": \"{{ $json.priority }}\"}"
+      },
+      "id": "respond",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1450, 300]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [[{"node": "GPT-4 Sentiment Analysis", "type": "main", "index": 0}]]
+    },
+    "GPT-4 Sentiment Analysis": {
+      "main": [[{"node": "Determine Priority", "type": "main", "index": 0}]]
+    },
+    "Determine Priority": {
+      "main": [[{"node": "Generate Auto-Reply", "type": "main", "index": 0}]]
+    },
+    "Generate Auto-Reply": {
+      "main": [[{"node": "Update CRM", "type": "main", "index": 0}]]
+    },
+    "Update CRM": {
+      "main": [[{"node": "Slack Notification", "type": "main", "index": 0}]]
+    },
+    "Slack Notification": {
+      "main": [[{"node": "Respond to Webhook", "type": "main", "index": 0}]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": ["customer-support", "gpt-4", "automation", "ai"],
+  "pinData": {},
+  "versionId": "1.0.0"
+}

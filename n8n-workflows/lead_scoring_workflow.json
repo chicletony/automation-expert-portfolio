@@ -1,0 +1,166 @@
+{
+  "name": "Lead Scoring with AI",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-score",
+        "responseMode": "onReceived"
+      },
+      "id": "webhook-trigger",
+      "name": "Lead Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "operation": "enrichData",
+        "email": "={{ $json.email }}",
+        "clearbitApiKey": "YOUR_CLEARBIT_API_KEY"
+      },
+      "id": "data-enrichment",
+      "name": "Data Enrichment",
+      "type": "@n8n/n8n-nodes-clearbit",
+      "typeVersion": 1,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "operation": "calculateScore",
+        "leadData": "={{ $json }}",
+        "enrichedData": "={{ $json.enrichedData }}",
+        "gpt4ApiKey": "YOUR_GPT4_API_KEY"
+      },
+      "id": "ai-scoring",
+      "name": "AI Scoring",
+      "type": "@n8n/n8n-nodes-langchain.openai",
+      "typeVersion": 1,
+      "position": [650, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "highScore": {
+            "inputData": "={{ $json.score }}",
+            "options": {
+              "value": [80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100]
+            }
+          }
+        }
+      },
+      "id": "score-check",
+      "name": "High Score?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 1,
+      "position": [850, 300]
+    },
+    {
+      "parameters": {
+        "operation": "createOrUpdate",
+        "resource": "contact",
+        "body": {
+          "email": "={{ $json.email }}",
+          "firstName": "={{ $json.firstName }}",
+          "lastName": "={{ $json.lastName }}",
+          "score": "={{ $json.score }}",
+          "category": "={{ $json.category }}",
+          "source": "lead-scoring-automation"
+        },
+        "hubspotApiKey": "YOUR_HUBSPOT_API_KEY"
+      },
+      "id": "crm-update",
+      "name": "Update CRM",
+      "type": "@n8n/n8n-nodes-hubspot",
+      "typeVersion": 1,
+      "position": [1050, 200]
+    },
+    {
+      "parameters": {
+        "operation": "createTask",
+        "listId": "YOUR_CLICKUP_LIST_ID",
+        "taskName": "Follow up with {{ $json.firstName }} {{ $json.lastName }}",
+        "description": "Lead Score: {{ $json.score }}/100\nEmail: {{ $json.email }}\nCategory: {{ $json.category }}",
+        "assignee": "YOUR_CLICKUP_ASSIGNEE_ID",
+        "priority": "high",
+        "dueDate": "tomorrow",
+        "clickupApiKey": "YOUR_CLICKUP_API_KEY"
+      },
+      "id": "clickup-task",
+      "name": "Create ClickUp Task",
+      "type": "@n8n/n8n-nodes-clickup",
+      "typeVersion": 1,
+      "position": [1250, 200]
+    },
+    {
+      "parameters": {
+        "url": "YOUR_SLACK_WEBHOOK_URL",
+        "method": "POST",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "text",
+              "value": "🎯 New High-Scoring Lead!\n\nName: {{ $json.firstName }} {{ $json.lastName }}\nEmail: {{ $json.email }}\nScore: {{ $json.score }}/100\nCategory: {{ $json.category }}"
+            }
+          ]
+        }
+      },
+      "id": "slack-notification",
+      "name": "Slack Notification",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [1450, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"success\": true, \"leadId\": \"{{ $json.leadId }}\", \"score\": {{ $json.score }}, \"category\": \"{{ $json.category }}\"}"
+      },
+      "id": "respond",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1650, 300]
+    }
+  ],
+  "connections": {
+    "Lead Webhook": {
+      "main": [[{"node": "Data Enrichment", "type": "main", "index": 0}]]
+    },
+    "Data Enrichment": {
+      "main": [[{"node": "AI Scoring", "type": "main", "index": 0}]]
+    },
+    "AI Scoring": {
+      "main": [[{"node": "High Score?", "type": "main", "index": 0}]]
+    },
+    "High Score?": {
+      "main": [[{"node": "Update CRM", "type": "main", "index": 0}]]
+    },
+    "Update CRM": {
+      "main": [[{"node": "Create ClickUp Task", "type": "main", "index": 0}]]
+    },
+    "Create ClickUp Task": {
+      "main": [[{"node": "Slack Notification", "type": "main", "index": 0}]]
+    },
+    "Slack Notification": {
+      "main": [[{"node": "Respond to Webhook", "type": "main", "index": 0}]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": ["lead-scoring", "ai", "automation", "crm"],
+  "pinData": {},
+  "versionId": "1.0.0"
+}
