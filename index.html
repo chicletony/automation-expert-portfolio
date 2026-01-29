@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio de Antonio Chagas - Especialista em Automação com N8N, Python, GPT-4 e Integrações de APIs para suporte ao cliente, e-commerce e pipelines de dados.">
+    <meta name="keywords" content="automação, N8N, Python, GPT-4, APIs, integrações, e-commerce, pipelines de dados, machine learning, workflows">
+    <title>Antonio Chagas | Automation Expert</title>
+
+    <style>
+        /* Reset e Variáveis Globais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #3b82f6;
+            --success-color: #10b981;
+            --dark-color: #1e293b;
+            --light-color: #f8fafc;
+            --gray-color: #64748b;
+            --text-color: #334155;
+            --bg-color: #ffffff;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: var(--bg-color);
+            overflow-x: hidden;
+        }
+
+        /* Utilitários */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Header/Navigation */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 0;
+        margin-bottom: 3rem;
+        scroll-margin-top: 80px;
+        scroll-margin-bottom: 80px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+
+        .section-subtitle {
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--gray-color);
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .project-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .project-description {
+            color: var(--gray-color);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            background: var(--light-color);
+            color: var(--gray-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .project-link:hover {
+            color: var(--secondary-color);
+            gap: 0.75rem;
+        }
+
+        .project-link svg {
+            width: 20px;
+            height: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .project-link:hover svg {
+            transform: translateX(5px);
+        }
+
+        /* Competencies */
+        .competencies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .competency-item {
+            background: var(--light-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .competency-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .competency-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .competency-name {
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .competency-level {
+            font-size: 0.875rem;
+            color: var(--gray-color);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, var(--light-color) 0%, #ffffff 100%);
+            padding: 4rem 2rem;
+        margin: 3rem 0;
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        text-align: center;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        scroll-margin-top: 80px;
+            scroll-margin-bottom: 80px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            padding: 2rem;
+            border-radius: 12px;
+            background: var(--card-bg);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray-color);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Experience Section */
+        .experience-timeline {
+            max-width: 800px;
+            margin: 2rem auto;
+        }
+
+        .experience-item {
+            display: flex;
+            gap: 2rem;
+            padding: 2rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            align-items: start;
+        }
+
+        .experience-item:last-child {
+            border-bottom: none;
+        }
+
+        .experience-year {
+            flex-shrink: 0;
+            text-align: right;
+            font-weight: 600;
+            color: var(--gray-color);
+            font-size: 0.875rem;
+            padding: 0.5rem 1rem;
+            background: var(--light-color);
+            border-radius: 8px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .experience-content {
+            flex: 1;
+        }
+
+        .experience-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-description {
+            color: var(--gray-color);
+            line-height: 1.6;
+        }
+
+        /* Skills Section */
+        .skills-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .skill-category {
+            margin-bottom: 2rem;
+        padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .skill-category:last-child {
+            border-bottom: none;
+        }
+
+        .skill-category-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .skill-item {
+            background: var(--light-color);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            color: var(--text-color);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .skill-item:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, var(--dark-color) 0%, #0f172a 100%);
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+            border-radius: 12px 12px 0 0;
+            scroll-margin-top: 80px;
+        }
+
+        .contact-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .contact-description {
+            font-size: 1.125rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .contact-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            scroll-margin-top: 80px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-text {
+            opacity: 0.7;
+            font-size: 0.875rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .competencies-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-item {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .experience-year {
+                text-align: left;
+                margin-bottom: 0.5rem;
+            }
+
+            .contact-links {
+                flex-direction: column;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 4rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero p {
+                font-size: 0.875rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .section-subtitle {
+                font-size: 1.25rem;
+            }
+
+            .btn {
+                padding: 10px 24px;
+                font-size: 0.875rem;
+            }
+        }
+
+        /* Scroll snap */
+        html {
+            scroll-snap-type: y proximity;
+        }
+
+        section {
+            scroll-snap-align: start;
+        }
+
+        /* Loading animation */
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">Antonio Chagas</div>
+            <ul class="nav-links">
+                <li><a href="#projetos">Projetos</a></li>
+                <li><a href="#competencias">Competências</a></li>
+                <li><a href="#experiencia">Experiência</a></li>
+                <li><a href="#estatisticas">Estatísticas</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Automação Inteligente com IA</h1>
+            <p>
+                Especialista em N8N, Python, GPT-4 e integrações de APIs. Transformando processos manuais em fluxos de trabalho automatizados.
+                Elimine trabalho manual em departamentos de suporte, operações e BI.
+            </p>
+            <div class="hero-cta">
+                <a href="#contato" class="btn">Fale Comigo</a>
+                <a href="#projetos" class="btn btn-outline">Ver Projetos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projetos">
+        <div class="container">
+            <h2 class="section-title">Projetos em Destaque</h2>
+            <p class="section-subtitle">Demonstrações completas de automação em produção</p>
+            
+            <div class="projects-grid">
+                <!-- Project 1: Customer Support Automation -->
+                <div class="project-card fade-in">
+                    <div class="project-header">
+                        <h3 class="project-title">Customer Support Automation</h3>
+                        <span class="project-icon">🤖</span>
+                    </div>
+                    <p class="project-description">
+                        Sistema automatizado de suporte ao cliente com análise de sentimento GPT-4, respostas automáticas inteligentes e roteamento de tickets.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">GPT-4</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">N8N</span>
+                        <span class="tag">Flask</span>
+                    </div>
+                    <a href="https://github.com/antonio_c/automation-expert-portfolio/tree/main/customer-support-automation" class="project-link" target="_blank">
+                        Ver no GitHub
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 17L17 7M17 17H7m0 0v10m0 0z"></path>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Project 2: E-commerce Integration -->
+                <div class="project-card fade-in">
+                    <div class="project-header">
+                        <h3 class="project-title">E-commerce Integration</h3>
+                        <span class="project-icon">🛒</span>
+                    </div>
+                    <p class="project-description">
+                        Handler de webhooks Shopify com processamento automatizado de pedidos, atualizações de status e notificações de clientes multi-canal.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Shopify API</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">N8N</span>
+                        <span class="tag">REST APIs</span>
+                    </div>
+                    <a href="https://github.com/antonio_c/automation-expert-portfolio/tree/main/ecommerce-integration" class="project-link" target="_blank">
+                        Ver no GitHub
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 17L17 7M17 17H7m0 0v10m0 0z"></path>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Project 3: N8N Workflows -->
+                <div class="project-card fade-in">
+                    <div class="project-header">
+                        <h3 class="project-title">N8N Workflows</h3>
+                        <span class="project-icon">🔗</span>
+                    </div>
+                    <p class="project-description">
+                        Workflows complexos de automação multi-ferramenta integrando GPT-4, Claude, Make, ClickUp, CRM e ERP.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">N8N</span>
+                        <span class="tag">JSON</span>
+                        <span class="tag">Webhooks</span>
+                        <span class="tag">GPT-4</span>
+                    </div>
+                    <a href="https://github.com/antonio_c/automation-expert-portfolio/tree/main/n8n-workflows" class="project-link" target="_blank">
+                        Ver no GitHub
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 17L17 7M17 17H7m0 0v10m0 0z"></path>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Project 4: Data Pipelines -->
+                <div class="project-card fade-in">
+                    <div class="project-header">
+                        <h3 class="project-title">Data Pipelines</h3>
+                        <span class="project-icon">📊</span>
+                    </div>
+                    <p class="project-description">
+                        Rastreamento de receita, cálculo de EBIT e integração com dashboards BI para inteligência de negócios.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Pandas</span>
+                        <span class="tag">PostgreSQL</span>
+                        <span class="tag">REST APIs</span>
+                    </div>
+                    <a href="https://github.com/antonio_c/automation-expert-portfolio/tree/main/data-pipelines" class="project-link" target="_blank">
+                        Ver no GitHub
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 17L17 7M17 17H7m0 0v10m0 0z"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Competencies Section -->
+    <section id="competencias">
+        <div class="container">
+            <h2 class="section-title">Competências Técnicas</h2>
+            <p class="section-subtitle">Experiência com ferramentas de automação modernas</p>
+            
+            <div class="competencies-grid">
+                <div class="competency-item">
+                    <div class="competency-icon">🤖</div>
+                    <div class="competency-name">GPT-4 / Claude API</div>
+                    <div class="competency-level">Avançado</div>
+                </div>
+                <div class="competency-item">
+                    <div class="competency-icon">🔗</div>
+                    <div class="competency-name">N8N / Make.com</div>
+                    <div class="competency-level">Avançado</div>
+                </div>
+                <div class="competency-item">
+                    <div class="competency-icon">🐍</div>
+                    <div class="competency-name">Python</div>
+                    <div class="competency-level">Sênior</div>
+                </div>
+                <div class="competency-item">
+                    <div class="competency-icon">📡</div>
+                    <div class="competency-name">Webhooks & APIs REST</div>
+                    <div class="competency-level">Avançado</div>
+                </div>
+                <div class="competency-item">
+                    <div class="competency-icon">💾</div>
+                    <div class="competency-name">SQLite / PostgreSQL</div>
+                    <div class="competency-level">Intermediário</div>
+                </div>
+                <div class="competency-item">
+                    <div class="competency-icon">☁️</div>
+                    <div class="competency-name">Google Cloud / AWS</div>
+                    <div class="competency-level">Intermediário</div>
+                </div>
+                <div class="competency-item">
+                    <div class="competency-icon">📊</div>
+                    <div class="competency-name">Pandas / NumPy</div>
+                    <div class="competency-level">Avançado</div>
+                </div>
+                <div class="competency-item">
+                    <div class="competency-icon">🔄</div>
+                    <div class="competency-name">Celery / Redis</div>
+                    <div class="competency-level">Intermediário</div>
+                </div>
+                <div class="competency-item">
+                    <div class="competency-icon">🎨</div>
+                    <div class="competency-name">Flask / Django</div>
+                    <div class="competency-level">Avançado</div>
+                </div>
+                <div class="competency-item">
+                    <div class="competency-icon">🛠️</div>
+                    <div class="competency-name">BeautifulSoup / Requests</div>
+                    <div class="competency-level">Avançado</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experiencia">
+        <div class="container">
+            <h2 class="section-title">Experiência Profissional</h2>
+            <p class="section-subtitle">Trabalhos de automação que eliminam trabalho manual</p>
+            
+            <div class="experience-timeline">
+                <div class="experience-item">
+                    <div class="experience-year">2024</div>
+                    <div class="experience-content">
+                        <h3 class="experience-title">Automatação com N8N</h3>
+                        <p class="experience-description">
+                            Integração Google Docs ↔ Figma, criação de workflows complexos, automação de chatbots WhatsApp, orquestração multi-ferramenta.
+                        </p>
+                    </div>
+                </div>
+                <div class="experience-item">
+                    <div class="experience-year">2024</div>
+                    <div class="experience-content">
+                        <h3 class="experience-title">Web Scraping & APIs</h3>
+                        <p class="experience-description">
+                            Scraper de vagas GetNinjas com BeautifulSoup, integrações de APIs REST (Shopify, Figma, Google Docs), desenvolvimento de scripts Python personalizados.
+                        </p>
+                    </div>
+                </div>
+                <div class="experience-item">
+                    <div class="experience-year">2024</div>
+                    <div class="experience-content">
+                        <h3 class="experience-title">Sistema de Lead Scoring</h3>
+                        <p class="experience-description">
+                            Sistema completo de pontuação de leads com Flask + SQLite, algoritmos de IA personalizados, dashboard com insights em tempo real.
+                        </p>
+                    </div>
+                </div>
+                <div class="experience-item">
+                    <div class="experience-year">2024</div>
+                    <div class="experience-content">
+                        <h3 class="experience-title">Suporte ao Cliente</h3>
+                        <p class="experience-description">
+                            Chatbot WhatsApp com respostas automatizadas, sistema de notificações email-to-WhatsApp, dashboard de gerenciamento de clientes.
+                        </p>
+                    </div>
+                </div>
+                <div class="experience-item">
+                    <div class="experience-year">2024</div>
+                    <div class="experience-content">
+                        <h3 class="experience-title">Pipelines de Dados</h3>
+                        <p class="experience-description">
+                            Rastreamento automatizado de receita, cálculo de EBIT com categorização de despesas, integração com dashboards BI (Looker/Metabase).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="estatisticas">
+        <div class="container">
+            <h2 class="section-title">Impacto dos Projetos</h2>
+            <p class="section-subtitle">Métricas que demonstram eficiência e escalabilidade</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">4+</div>
+                    <div class="stat-label">Projetos Completos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1,500+</div>
+                    <div class="stat-label">Linhas de Código</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">8+</div>
+                    <div class="stat-label">Workflows N8N</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">APIs Integradas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">40%</div>
+                    <div class="stat-label">Resolução Automática</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">2 minutos</div>
+                    <div class="stat-label">Tempo de Resposta</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5x</div>
+                    <div class="stat-label">Processamento Mais Rápido</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">99.9%</div>
+                    <div class="stat-label">Precisão de Workflow</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contato" class="contact-section">
+        <div class="container">
+            <h2 class="contact-title">Vamos Trabalhar Juntos</h2>
+            <p class="contact-description">
+                Pronto para eliminar trabalho manual e criar fluxos de automação inteligentes para sua empresa? Entre em contato para discutirmos seu projeto.
+            </p>
+            <div class="contact-links">
+                <a href="mailto:chagasacsouza@gmail.com" class="contact-link">
+                    📧 Email
+                </a>
+                <a href="https://github.com/antonio_c" class="contact-link" target="_blank">
+                    💻 GitHub
+                </a>
+                <a href="https://www.linkedin.com/in/antoniochagas" class="contact-link" target="_blank">
+                    💼 LinkedIn
+                </a>
+                <a href="https://www.upwork.com/fl/antoniochagas" class="contact-link" target="_blank">
+                    🚀 Upwork
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p class="footer-text">
+                © 2024 Antonio Chagas. Todos os direitos reservados.
+                <br>
+                Especialista em Automação com IA e Workflows N8N
+            </p>
+            <ul class="footer-links">
+                <li><a href="https://github.com/antonio_c/automation-expert-portfolio" target="_blank">Portfolio</a></li>
+                <li><a href="#projetos">Projetos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <!-- Smooth Scroll Script -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.project-card, .competency-item, .stat-card, .experience-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Header background on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+    </script>
+</body>
+</html>
